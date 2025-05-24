@@ -46,13 +46,12 @@ async function run() {
 
     app.put('/groups/:id', async (req, res) => {
       const id = req.params.id;
-      const filter = { _id: new ObjectId(id) };
+      const filter = { _id:new ObjectId(id)};
       const options = { upsert: true };
       const upDatedGroup = req.body;
       const updatedDoc = {
         $set: upDatedGroup
       }
-
       const result = await GroupsCollection.updateOne(filter, updatedDoc, options);
       res.send(result);
     })
