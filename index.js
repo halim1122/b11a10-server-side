@@ -31,9 +31,9 @@ async function run() {
       res.send(result);
     })
 
-    app.get('/groups/:id', async (req , res)=>{
-      const id =req.params.id;
-      const query = {_id: new ObjectId(id)};
+    app.get('/groups/:id', async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
       const result = await GroupsCollection.findOne(query);
       res.send(result);
     })
@@ -41,6 +41,19 @@ async function run() {
     app.post('/groups', async (req, res) => {
       const newGroup = req.body;
       const result = await GroupsCollection.insertOne(newGroup);
+      res.send(result);
+    })
+
+    app.put('/groups/:id', async (req, res) => {
+      const id = req.params.id;
+      const filter = { _id: new ObjectId(id) };
+      const options = { upsert: true };
+      const upDatedGroup = req.body;
+      const updatedDoc = {
+        $set: upDatedGroup
+      }
+
+      const result = await GroupsCollection.updateOne(filter, updatedDoc, options);
       res.send(result);
     })
 
